@@ -19,10 +19,21 @@ To see all modules that are availale in `$Env:PSModulePath`, use this command:
 
 To manually load a module that isn't in this path, use this command:
 
-    Import-Module c:\path\to\module.psm1
+    Import-Module c:\path\to\ModuleName.psm1
 
 This is handy for encapsulating a set of functions you need in a specific circumstance,
 but don't need or want to be automatically loaded.
+
+If you change the module on disk, this does *not* update the loaded module from disk.
+
+## Unloading Modules
+
+Hypothetically, it should be possible to unload a module:
+
+    Remove-Module -Name ModuleName
+
+In practice it didn't unload a module I was trying to iterate on,
+so I had to keep closing and reopening PowerShell tabs.
 
 # Future Durdling
 
